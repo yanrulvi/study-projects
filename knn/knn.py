@@ -125,7 +125,7 @@ class KNearestNeighbor:
         #       and two broadcast sums.                                         #
         #########################################################################
         # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
-        x_test_sq = np.sum(X ** 2, axis=1)
+        x_test_sq = np.sum(X ** 2, axis=1, keepdims=True)
         x_train_sq = np.sum(self.X_train ** 2, axis=1)
         dot_product = np.dot(X, self.X_train.T)
         dists = np.sqrt(x_test_sq + x_train_sq - 2 * dot_product)
@@ -158,7 +158,8 @@ class KNearestNeighbor:
             # Hint: Look up the function numpy.argsort.                             #
             #########################################################################
             # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
-
+            neighbors_indices = np.argsort(dists[i])[:k]
+            labels = self.y_train[neighbors_indices]
             # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
             #########################################################################
             # TODO:                                                                 #
@@ -168,8 +169,9 @@ class KNearestNeighbor:
             # label.                                                                #
             #########################################################################
             # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
-
-            pass
+            unique, counts = np.unique(labels, return_counts=True)
+            candidates = unique[counts == np.max(counts)]
+            y_pred[i] = np.min(candidates)
             # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
         return y_pred
