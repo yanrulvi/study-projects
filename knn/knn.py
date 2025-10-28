@@ -64,6 +64,7 @@ class KNearestNeighbor:
         num_test = X.shape[0]
         num_train = self.X_train.shape[0]
         dists = np.zeros((num_test, num_train))
+
         for i in range(num_test):
             for j in range(num_train):
                 dists[i, j] = np.sqrt(np.sum((X[i] - self.X_train[j]) ** 2))
@@ -80,8 +81,10 @@ class KNearestNeighbor:
         num_test = X.shape[0]
         num_train = self.X_train.shape[0]
         dists = np.zeros((num_test, num_train))
+
         for i in range(num_test):
             dists[i] = np.sqrt(np.sum((X[i] - self.X_train) ** 2, axis=1))
+
         return dists
 
     def compute_distances_no_loops(self, X):
@@ -94,9 +97,11 @@ class KNearestNeighbor:
         num_test = X.shape[0]
         num_train = self.X_train.shape[0]
         dists = np.zeros((num_test, num_train))
+
         x_test_sq = np.sum(X ** 2, axis=1, keepdims=True)
         x_train_sq = np.sum(self.X_train ** 2, axis=1)
         dot_product = np.dot(X, self.X_train.T)
+
         dists = np.sqrt(x_test_sq + x_train_sq - 2 * dot_product)
         return dists
 
@@ -115,9 +120,11 @@ class KNearestNeighbor:
         """
         num_test = dists.shape[0]
         y_pred = np.zeros(num_test)
+
         for i in range(num_test):
             neighbors_indices = np.argsort(dists[i])[:k]
             labels = self.y_train[neighbors_indices]
+            
             unique, counts = np.unique(labels, return_counts=True)
             candidates = unique[counts == np.max(counts)]
             y_pred[i] = np.min(candidates)

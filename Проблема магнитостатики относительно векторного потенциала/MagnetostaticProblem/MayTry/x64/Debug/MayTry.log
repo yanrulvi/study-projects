@@ -1,0 +1,19 @@
+﻿  Compiling CUDA source file kernel.cu...
+  
+  C:\Users\1\Desktop\MayTry\MayTry>"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.3\bin\nvcc.exe" -gencode=arch=compute_52,code=\"sm_52,compute_52\" --use-local-env -ccbin "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\bin\HostX64\x64" -x cu   -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.3\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.3\include"  -G   --keep-dir x64\Debug  -maxrregcount=0   --machine 64 --compile -cudart static  -g  -DWIN32 -DWIN64 -D_DEBUG -D_CONSOLE -D_MBCS -Xcompiler "/EHsc /W3 /nologo /Od /FS /Zi /RTC1 /MDd " -Xcompiler "/Fdx64\Debug\vc143.pdb" -o C:\Users\1\Desktop\MayTry\MayTry\x64\Debug\kernel.cu.obj "C:\Users\1\Desktop\MayTry\MayTry\kernel.cu" 
+  kernel.cu
+  tmpxft_00000a78_00000000-7_kernel.cudafe1.cpp
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(53): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(117): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(118): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(138): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(139): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(165): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(166): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(195): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(196): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(226): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+C:\Users\1\Desktop\MayTry\MayTry\kernel.cu(227): warning C4267: инициализация: преобразование из "size_t" в "int"; возможна потеря данных
+     Создается библиотека C:\Users\1\Desktop\MayTry\x64\Debug\MayTry.lib и объект C:\Users\1\Desktop\MayTry\x64\Debug\MayTry.exp
+LINK : warning LNK4098: библиотека по умолчанию "LIBCMT" конфликтует с использованием других библиотек; используйте /NODEFAULTLIB:library
+  MayTry.vcxproj -> C:\Users\1\Desktop\MayTry\x64\Debug\MayTry.exe
